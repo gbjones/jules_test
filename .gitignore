@@ -1,0 +1,4 @@
+myos.iso
+iso/
+*.o
+kernel.bin

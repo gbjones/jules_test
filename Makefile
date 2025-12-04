@@ -42,5 +42,12 @@ $(TARGET): $(ASM_OBJECTS) $(C_OBJECTS) linker.ld
 %.o: %.s
 	$(AS) $(ASFLAGS) $< -o $@
 
+iso: $(TARGET) grub.cfg
+	mkdir -p iso/boot/grub
+	cp $(TARGET) iso/boot/
+	cp grub.cfg iso/boot/grub/
+	grub-mkrescue -o myos.iso iso
+
 clean:
-	rm -f $(TARGET) $(C_OBJECTS) $(ASM_OBJECTS)
+	rm -f $(TARGET) $(C_OBJECTS) $(ASM_OBJECTS) myos.iso
+	rm -rf iso
